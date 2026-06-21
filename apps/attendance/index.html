@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Attendance</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <a class="back" href="../">←</a>
+    <h1>📸 Photo Attendance</h1>
+  </header>
+  <main>
+    <div id="modelStatus" class="status info">Loading face-recognition models… (first time only, ~6 MB)</div>
+
+    <div class="tabs">
+      <button data-tab="enroll" class="active">Enroll</button>
+      <button data-tab="take">Take Attendance</button>
+      <button data-tab="results">Results</button>
+    </div>
+
+    <!-- ENROLL TAB -->
+    <section id="tab-enroll">
+      <div class="card">
+        <h2>Enroll a student</h2>
+        <p class="muted">Add each student once. Their face is turned into a numeric "fingerprint" stored only on this device — no photo is uploaded anywhere.</p>
+        <label>Student name</label>
+        <input id="enrollName" placeholder="e.g. Lakshmi" />
+        <label>Parent WhatsApp number (with country code)</label>
+        <input id="enrollPhone" placeholder="e.g. 919876543210" inputmode="numeric" />
+        <label>Face capture</label>
+        <video id="enrollVideo" autoplay playsinline muted></video>
+        <div class="row" style="margin-top:8px;">
+          <button id="enrollCapture">Capture face &amp; save</button>
+          <button id="enrollStartCam" class="secondary">Start camera</button>
+        </div>
+        <div id="enrollMsg"></div>
+      </div>
+      <div class="card">
+        <h2>Enrolled students (<span id="enrollCount">0</span>)</h2>
+        <div id="enrollList"></div>
+      </div>
+    </section>
+
+    <!-- TAKE TAB -->
+    <section id="tab-take" hidden>
+      <div class="card">
+        <h2>Take today's attendance</h2>
+        <p class="muted">Take or upload one photo of the whole class. Faces are detected and matched against your enrolled students.</p>
+        <label>Class photo</label>
+        <input id="classPhotoInput" type="file" accept="image/*" capture="environment" />
+        <div style="position:relative; margin-top:10px;">
+          <img id="classPreview" class="preview" hidden />
+          <canvas id="classCanvas" hidden></canvas>
+        </div>
+        <button id="runMatch" style="margin-top:10px;" disabled>Match faces &amp; mark attendance</button>
+        <div id="takeMsg"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS TAB -->
+    <section id="tab-results" hidden>
+      <div class="card">
+        <h2>Today's result</h2>
+        <div id="resultSummary" class="muted">No attendance taken yet.</div>
+        <div id="resultList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

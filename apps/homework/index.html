@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework Canvas</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <a class="back" href="../">←</a>
+    <h1>📝 Homework Canvas</h1>
+    <div style="margin-left:auto;">
+      <select id="langSelect" style="width:auto; padding:6px 8px;">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+  </header>
+  <main>
+    <div class="tabs">
+      <button data-role="teacher" class="active" data-i18n="teacher">Teacher</button>
+      <button data-role="student" data-i18n="student">Student</button>
+    </div>
+
+    <!-- TEACHER -->
+    <section id="role-teacher">
+      <div class="card">
+        <h2 data-i18n="newAssignment">New homework</h2>
+        <label data-i18n="title">Title</label>
+        <input id="hwTitle" />
+        <div class="row">
+          <div>
+            <label data-i18n="subject">Subject</label>
+            <input id="hwSubject" />
+          </div>
+          <div>
+            <label data-i18n="className">Class</label>
+            <input id="hwClass" placeholder="e.g. 6-A" />
+          </div>
+        </div>
+        <label data-i18n="due">Due date</label>
+        <input id="hwDue" type="date" />
+        <label data-i18n="instructions">Instructions</label>
+        <textarea id="hwDesc" rows="3"></textarea>
+        <button id="hwCreate" style="margin-top:10px;" data-i18n="post">Post homework</button>
+      </div>
+      <div class="card">
+        <h2 data-i18n="posted">Posted homework</h2>
+        <div id="teacherList"></div>
+      </div>
+    </section>
+
+    <!-- STUDENT -->
+    <section id="role-student" hidden>
+      <div class="card">
+        <h2 data-i18n="yourHw">Your homework</h2>
+        <div id="studentList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
